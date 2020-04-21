@@ -95,6 +95,100 @@ Continue a session by setting up the `sessionStartParameters` property on the se
 RescueSession.sharedInstance.continueSession()
 ```
 
-The `continueSession` returns a __BOOL__-type value:
+The `continueSession` returns a _BOOL_-type value:
 * **YES**: An unclosed session can be continued as the `sessionStartParameters` property holds a valid configuration
 * **NO**: No unclosed sessions are available, the session cannot be continued
+
+# Session Callbacks
+
+The SDK employs the _delegate_ pattern to notify your app about status updates and errors. Your listener must conform to the `RescueSessionDelegate` protocol to get callbacks.
+
+* **Objective-C**
+
+```objective-c
+@interface YourViewController <RescueSessionDelegate>
+```
+
+* **Swift**
+
+```swift
+class YourViewController: RescueSessionDelegate { ... }
+```
+
+1. Implement the following method to receive errors during sessions:
+
+    * **Objective-C**
+    
+    ```objective-c
+    @interface YourViewController <RescueSessionDelegate>
+    ```
+    
+    * **Swift**
+    
+    ```swift
+    class YourViewController: RescueSessionDelegate { ... }
+    ```
+
+    **Optional**: To be able to react to session state changes, you also need to implement the following method:
+
+    * **Objective-C**
+    
+    ```objective-c
+    - (void)rescueSessionStatusDidChange:(RescueSessionStatus)status {
+        //react to session status change
+    }
+    ```
+    
+    * **Swift**
+    
+    ```swift
+    func rescueSessionStatusDidChange(_ status: RescueSessionStatus) {
+        //react to session status change
+    }
+    ```
+
+2. Register your session delegate to receive callbacks:
+
+    * **Objective-C**
+    
+    ```objective-c
+    [RescueSession sharedInstance].delegate = self;
+    ```
+    
+    * **Swift**
+    
+    ```swift
+    RescueSession.sharedInstance.delegate = self
+    ```
+
+# Start a Session
+
+Call the `startSession` method on the session object once the `sessionStartParameters` property is set up:
+
+* **Objective-C**
+
+```objective-c
+[[RescueSession sharedInstance] startSession];
+```
+
+* **Swift**
+
+```swift
+RescueSession.sharedInstance.startSession()
+```
+
+# Stop a Session
+
+Call the `endSession ` method on the session object:
+
+* **Objective-C**
+
+```objective-c
+[[RescueSession sharedInstance] endSession];
+```
+
+* **Swift**
+
+```swift
+RescueSession.sharedInstance.endSession()
+```
