@@ -7,3 +7,5 @@
 [First steps](https://github.com/LogmeinRescue/iOS-SDK/wiki/First-Steps)
 
 [Start Coding](https://github.com/LogmeinRescue/iOS-SDK/wiki/Start-Coding)
+
+[Chat](https://github.com/LogmeinRescue/iOS-SDK/wiki/Chat)
