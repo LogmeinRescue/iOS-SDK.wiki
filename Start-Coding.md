@@ -5,7 +5,7 @@ You must provide your API key by setting the `apiKey` property on the session ob
 * **Objective-C**
 
 ```objective-c
-[RescueSession sharedInstance].apiKey = @"your api key";
+RescueSession.sharedInstance.apiKey = @"your api key";
 ```
 
 * **Swift**
@@ -31,7 +31,7 @@ Initiate a session by setting up the `sessionStartParameters` property on the se
 * **Objective-C**
 
 ```objective-c
-[[RescueSession sharedInstance].sessionStartParameters startWithChannelId:@"123456789"];
+[RescueSession.sharedInstance.sessionStartParameters startWithChannelId:@"123456789"];
 ```
 
 * **Swift**
@@ -45,7 +45,7 @@ RescueSession.sharedInstance.sessionStartParameters.start(withChannelId: "123456
 * **Objective-C**
 
 ```objective-c
-[[RescueSession sharedInstance].sessionStartParameters startWithCompanyId:@"123456789" andChannelName:@"MyChannel"];
+[RescueSession.sharedInstance.sessionStartParameters startWithCompanyId:@"123456789" andChannelName:@"MyChannel"];
 ```
 
 * **Swift**
@@ -61,7 +61,7 @@ This option requires that the technician generate a six-digit PIN Code and share
 * **Objective-C**
 
 ```objective-c
-[[RescueSession sharedInstance].sessionStartParameters startWithPinCode:@"123456"];
+[RescueSession.sharedInstance.sessionStartParameters startWithPinCode:@"123456"];
 ```
 
 * **Swift**
@@ -86,7 +86,7 @@ Continue a session by setting up the `sessionStartParameters` property on the se
 * **Objective-C**
 
 ```objective-c
-[[RescueSession sharedInstance].sessionStartParameters continueSession];
+[RescueSession.sharedInstance.sessionStartParameters continueSession];
 ```
 
 * **Swift**
@@ -152,7 +152,7 @@ class YourViewController: RescueSessionDelegate { ... }
     * **Objective-C**
     
     ```objective-c
-    [RescueSession sharedInstance].delegate = self;
+    RescueSession.sharedInstance.delegate = self;
     ```
     
     * **Swift**
@@ -168,7 +168,7 @@ Call the `startSession` method on the session object once the `sessionStartParam
 * **Objective-C**
 
 ```objective-c
-[[RescueSession sharedInstance] startSession];
+[RescueSession.sharedInstance startSession];
 ```
 
 * **Swift**
@@ -184,7 +184,7 @@ Call the `endSession ` method on the session object:
 * **Objective-C**
 
 ```objective-c
-[[RescueSession sharedInstance] endSession];
+[RescueSession.sharedInstance endSession];
 ```
 
 * **Swift**
