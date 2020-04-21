@@ -24,3 +24,7 @@ Retrieve device information.
 **Restriction:** The Rescue Technician Console does not currently support VoIP audio connection.
 
 **Note:** When using the In-App Support SDK with your app, memory and CPU utilization, power consumption as well as network data usage may increase.
+
+# Introduction
+
+**Tip:** If you are not familiar with Rescue, get started with our [quickstart guide](https://secure.logmeinrescue.com/welcome/Documents/Pdfs/rescue_gettingstarted.pdf). For advanced configuration options, see the [Administration Center User Guide](https://secure.logmeinrescue.com/welcome/documents/pdfs/rescue_admin_center_userguide.pdf).
