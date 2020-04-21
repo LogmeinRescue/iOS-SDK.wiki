@@ -5,3 +5,5 @@
 [Requirements](https://github.com/LogmeinRescue/iOS-SDK/wiki/Requirements)
 
 [First steps](https://github.com/LogmeinRescue/iOS-SDK/wiki/First-Steps)
+
+[Start Coding](https://github.com/LogmeinRescue/iOS-SDK/wiki/Start-Coding)
