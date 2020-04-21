@@ -50,7 +50,7 @@ end
 
 ## Option Two: Manually Import the SDK frameworks
 
-Get the SDK from the [https://github.com/LogmeinRescue/ios-SDK](https://github.com/LogmeinRescue/ios-SDK).
+Get the SDK from the [project's GitHub repository](https://github.com/LogmeinRescue/ios-SDK).
 
 **Important:** You don't need to resolve any library or framework dependencies manually. Just make sure to select Link frameworks automatically in build settings.
 
