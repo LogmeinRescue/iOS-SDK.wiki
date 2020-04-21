@@ -184,3 +184,132 @@ RescueCamera.sharedInstance.isFrozen
 ```
 
 When the technician unfreezes the stream, all annotation markers are removed from screen.
+
+# Using the Flashlight
+
+Use the `turnOnFlash` and `turnOffFlash` methods to turn on and off the flashlight of the device.
+
+* **Objective-C**
+
+```objective-c
+[RescueCamera.sharedInstance turnOnFlash];
+[RescueCamera.sharedInstance turnOffFlash];
+```
+
+* **Swift**
+
+```swift
+RescueCamera.sharedInstance.turnOnFlash()
+RescueCamera.sharedInstance.turnOffFlash()
+```
+
+Being asynchronous, these methods are not guaranteed to finish. Provide a `delegate` for the `RescueCamera` object to receive a callback notification when the state changes.
+
+Observe the `hasFlash` property to check whether the device has a flashlight:
+
+* **Objective-C**
+
+```objective-c
+RescueCamera.sharedInstance.hasFlash
+```
+
+* **Swift**
+
+```swift
+RescueCamera.sharedInstance.hasFlash
+```
+
+Observe the `flashState` property to check the flashlight status:
+
+* **Objective-C**
+
+```objective-c
+RescueCamera.sharedInstance.flashState
+```
+
+* **Swift**
+
+```swift
+RescueCamera.sharedInstance.flashState
+```
+
+# Camera Streaming Callbacks
+
+Adopt the `RescueCameraDelegate` protocol to get notifications about camera-related events.
+
+* **Objective-C**
+
+```objective-c
+@interface YourViewController <RescueCameraDelegate>
+```
+
+* **Swift**
+
+```swift
+extension YourViewController: RescueCameraDelegate { ... }
+```
+
+Register your camera streaming delegate to receive callbacks:
+
+* **Objective-C**
+
+```objective-c
+RescueCamera.sharedInstance.delegate = self;
+```
+
+* **Swift**
+
+```swift
+RescueCamera.sharedInstance.delegate = self
+```
+
+Camera streaming usually does not start immediately when the support session is established. Implement the following to get notified when streaming is started:
+
+* **Objective-C**
+
+```objective-c
+- (void)rescueCameraStreamingStartedWithAudio:(BOOL) audio {
+    // react to camera streaming being started
+}
+```
+
+* **Swift**
+
+```swift
+public override func rescueCameraStreamingStarted(withAudio audio: Bool) {
+    // react to camera streaming being started
+}
+```
+
+Implement the following to get notified when flash events occur:
+
+* **Objective-C**
+
+```objective-c
+- (void)rescueCameraFlashTurnedOn {
+    // react to flashlight being turned on
+}
+
+- (void)rescueCameraFlashTurnedOff {
+    // react to flashlight being turned off
+}
+```
+
+* **Swift**
+
+```swift
+public override func rescueCameraFlashTurnedOn {
+    // react to flashlight being turned on
+}
+public override func rescueCameraFlashTurnedOff {
+    // react to flashlight being turned off
+}
+```
+
+# Blurring
+
+The Rescue SDK automatically creates and handles a blur layer attached to your render view. The blur layer becomes visible when the render view is provided, and it is displayed in the following scenarios:
+
+* Before the support session, until the session starts
+* On session end
+* When the video stream is paused on the client-side
