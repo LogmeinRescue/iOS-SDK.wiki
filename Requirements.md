@@ -1,0 +1,17 @@
+Your development system must meet the following requirements:
+
+* Xcode: Version 11.0 or newer (iOS SDK 13)
+* App Deployment target: iOS 11.0 or later
+* Extension Deployment target: iOS 11.0 or later
+* Supported architectures: arm64, x86_64
+* Supported device types: iPhone, iPad and iPod Touch
+
+**Important:** The `LMICoreMedia` framework uses the OpenSSL library for secure communication. By using our product, you may be subject to different software export regulations that apply in your country.
+
+**Important:** The SDK links Apple `CoreBluetooth` framework to send information about the device. To protect user privacy, from Apple requires apps that access the Bluetooth interface to statically declare the intent to do so. Include the `NSBluetoothPeripheralUsageDescription` key in your app's `Info.plist` file and provide a purpose string for this key. The SDK, however, does not use the Bluetooth device, it just queries the device state. So, this message will never be displayed to your user. You must, nevertheless, provide it, otherwise your app will be rejected by Apple.
+
+# Stored Values
+
+The SDK may store session-related information using `UserDefaults` with the `com.logmein.rescuesdk` prefix.
+
+**Important:** Modifying these values is strongly discouraged as it may result in unexpected behavior.
