@@ -80,3 +80,49 @@ To add the Broadcast feature:
 | ------------- | ------------- |
 | Framework search directory | Add the folder where you placed the Rescue frameworks to **Framework Search Path**. |
 | Embedded Swift code | Set **Embedded Content Contains Swift code** to `Yes`, as the framework uses the Swift language. |
+
+# Step Two. Configure Bluetooth Access Notification
+
+Apps that access the Bluetooth interface must statically declare the intent to do so. Add an entry to your `Info.plist` file with the following key: `NSBluetoothPeripheralUsageDescription`.
+
+If your app does not use the Bluetooth interface for other purposes, you can provide a notification like this: "Bluetooth is used to help support technicians to diagnose issues on your device."
+
+# Step Three. Configure Local Notifications
+
+The SDK automatically displays local notifications. However, you must register the preferred method for notifying the user, using the following code:
+
+* **Objective-C**
+
+```objective-c
+UNUserNotificationCenter* center = [UNUserNotificationCenter currentNotificationCenter];
+[center requestAuthorizationWithOptions:UNAuthorizationOptionAlert             
+    completionHandler:^(BOOL granted, NSError * _Nullable error) { }];
+```
+
+* **Swift**
+
+```swift
+let center = UNUserNotificationCenter.current()
+center.requestAuthorization(options: [.alert]) { (granted, error) in }
+```
+
+# Step Four. Generate an API key
+
+1. Log in to your Rescue account at [logmeinrescue.com](https://secure.logmeinrescue.com/account/login).
+2. Select Admin Center from the menu on the top right. 
+
+    The Admin Center is displayed.
+3. On the **Global Settings** tab, click **Manage API keys** under **API Key**.
+
+    The API Keys window is displayed.
+4. Click **Create new API key**.
+5. Enter the Bundle ID of your app.
+
+    **Note:** The Bundle ID is the unique identifier of your app. See the [iOS Developer Library](https://developer.apple.com/library/ios/documentation/IDEs/Conceptual/AppDistributionGuide/ConfiguringYourApp/ConfiguringYourApp.html) documentation on finding and setting the ID.
+6. Click **Create**.
+
+   A 40 character API key is generated for your app. You must provide the key when initiating a Rescue session and ensure the following:
+
+    * The key is enabled.
+    * **Tip:** You can edit and disable API keys anytime by clicking .
+    * The key and the channel ID both belong to the same company.
