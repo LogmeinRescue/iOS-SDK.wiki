@@ -71,3 +71,90 @@ You can access incoming chat messages in two different ways.
         ```swift
         RescueChat.sharedInstance.delegate = self
         ```
+
+    3. Implement the following method to get new messages:
+
+        * **Objective-C**
+        
+        ```objective-c
+        - (void)rescueChatDidReceiveMessage:(RescueChatMessage *)chatMessage {
+            //process message
+        }
+        ```
+        
+        * **Swift**
+        
+        ```swift
+        public override func rescueChatDidReceive(_ chatMessage: RescueChatMessage) {
+            //process message
+        }
+        ```
+
+# Displaying Local Notifications (Background)
+
+The following local notifications are displayed for the user while your app is in the background:
+
+* When a new chat message arrives from your technician.
+* Notification to return to the support session before the app is terminated by the operating system. Any app running in background is terminated after some time (the default value is 3 minutes if your app does not have any special credentials to run in the background). 30 seconds before the app is terminated, the SDK generates a local notification to inform the user to return to the support session.
+
+See [Configure Local Notifications](https://github.com/LogmeinRescue/iOS-SDK/wiki/First-Steps#step-three-configure-local-notifications) to enable local notifications.
+
+# Implementing Typing Notification
+
+### Indicate when the app user is typing
+
+Use the following code every time the user makes an input.
+
+**Note**: The SDK automatically optimizes the notification frequency.
+
+* **Objective-C**
+
+```objective-c
+[[RescueChat sharedInstance] typing];
+```
+
+* **Swift**
+
+```swift
+RescueChat.sharedInstance.typing()
+```
+
+### Detect when the technician is typing
+
+Get notified via the chat delegate when the technician is typing:
+
+* **Objective-C**
+
+```objective-c
+- (void)rescueChatTyping {
+  //react to typing
+}
+```
+
+* **Swift**
+
+```swift
+public override func rescueChatTyping {
+   //react to typing
+}
+```
+
+# Receiving URLs
+
+Technicians can send special URL messages to streamline user navigation. Use the following code to get notified when the technician sends a URL via the chat delegate:
+
+* **Objective-C**
+
+```objective-c
+- (void)rescueChatDidReceiveURL:(NSURL *)url {
+  //process URL
+}
+```
+
+* **Swift**
+
+```swift
+public override func rescueChatDidReceiveURL(_ url: URL) {
+   //process URL
+}
+```
