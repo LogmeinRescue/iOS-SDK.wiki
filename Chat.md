@@ -95,7 +95,7 @@ You can access incoming chat messages in two different ways.
 The following local notifications are displayed for the user while your app is in the background:
 
 * When a new chat message arrives from your technician.
-* Notification to return to the support session before the app is terminated by the operating system. Any app running in background is terminated after some time (the default value is 3 minutes if your app does not have any special credentials to run in the background). 30 seconds before the app is terminated, the SDK generates a local notification to inform the user to return to the support session.
+* Notification to return to the support session before the app is terminated by the operating system. Any app running in background is terminated after some time (the default value is 30 seconds from iOS13, and 3 minutes below iOS13 if your app does not have any special credentials to run in the background). 10 seconds before the app is terminated, the SDK generates a local notification to inform the user to return to the support session.
 
 See [Configure Local Notifications](https://github.com/LogmeinRescue/iOS-SDK/wiki/First-Steps#step-three-configure-local-notifications) to enable local notifications.
 
