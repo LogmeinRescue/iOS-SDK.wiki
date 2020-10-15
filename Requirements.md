@@ -1,8 +1,8 @@
 Your development system must meet the following requirements:
 
 * Xcode: Version 11.0 or newer (iOS SDK 13)
-* App Deployment target: iOS 11.0 or later
-* Extension Deployment target: iOS 11.0 or later
+* App Deployment target: iOS 12.0 or later
+* Extension Deployment target: iOS 12.0 or later
 * Supported architectures: arm64, x86_64
 * Supported device types: iPhone, iPad and iPod Touch
 
